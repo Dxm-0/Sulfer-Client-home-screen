@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.sulfer.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MinecraftClientMixin", "ScreenBackgroundMixin", "ButtonStyleMixin", "ListBackgroundMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
