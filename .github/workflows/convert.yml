@@ -1,23 +1,9 @@
 
-name: Minecraft Mod Converter
-
-on:
-  workflow_dispatch:
-
-jobs:
-  convert:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Download files
-        uses: actions/checkout@v4
-
-      - name: Convert ZIP to JAR
+      - name: Create Minecraft JAR
         run: |
-          mkdir output
-          unzip yourmod.zip -d output
-          cd output
-          zip -r ../minecraft-mod.jar .
+          zip -r minecraft-mod.jar . \
+            -x ".git/*" \
+            -x ".github/*"
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
