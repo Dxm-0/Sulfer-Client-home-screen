@@ -1,4 +1,17 @@
 
+name: Minecraft Mod Converter
+
+on:
+  workflow_dispatch:
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download files
+        uses: actions/checkout@v4
+
       - name: Create Minecraft JAR
         run: |
           zip -r minecraft-mod.jar . \
