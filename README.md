@@ -25,3 +25,4 @@ The workflow in `.github/workflows/build.yml` builds the mod on pushes, pull req
 - Title screen layout / colours: `SulferTitleScreen.java`.
 - Singleplayer, Multiplayer, Create World, Add Server and Direct Connect screens are restyled by the mixins in `dev.sulfer.client.mixin` (list of themed screens: `SulferTheme.isThemed`).
 - The four circles at the bottom-right switch the accent colour.
+
