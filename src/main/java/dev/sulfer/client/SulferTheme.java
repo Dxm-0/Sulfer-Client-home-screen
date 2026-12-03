@@ -1,5 +1,6 @@
 package dev.sulfer.client;
 
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.AddServerScreen;
@@ -22,7 +23,7 @@ public final class SulferTheme {
     }
 
     public static void drawBackground(DrawContext ctx, int w, int h) {
-        ctx.drawTexture(BG, 0, 0, w, h, 0f, 0f, 1920, 1080, 1920, 1080);
+        ctx.drawTexture(RenderPipelines.GUI_TEXTURED, BG, 0, 0, 0f, 0f, w, h, 1920, 1080);
     }
 
     public static void roundedFill(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
