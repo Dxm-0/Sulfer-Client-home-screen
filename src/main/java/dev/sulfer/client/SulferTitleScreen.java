@@ -1,6 +1,8 @@
 package dev.sulfer.client;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
@@ -42,7 +44,7 @@ public class SulferTitleScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         // background
-        ctx.drawTexture(BG, 0, 0, width, height, 0f, 0f, 1920, 1080, 1920, 1080);
+        ctx.drawTexture(RenderPipelines.GUI_TEXTURED, BG, 0, 0, 0f, 0f, width, height, 1920, 1080);
 
         int accent = THEMES[theme];
 
@@ -50,11 +52,11 @@ public class SulferTitleScreen extends Screen {
         Text title = Text.literal("SULFER CLIENT").setStyle(Style.EMPTY.withBold(true).withItalic(true));
         int tw = textRenderer.getWidth(title);
         float scale = (width * 0.58f) / tw;
-        ctx.getMatrices().push();
-        ctx.getMatrices().translate(width / 2f, height * 0.31f, 0);
-        ctx.getMatrices().scale(scale, scale, 1f);
+        ctx.getMatrices().pushMatrix();
+        ctx.getMatrices().translate(width / 2f, height * 0.31f);
+        ctx.getMatrices().scale(scale, scale);
         ctx.drawText(textRenderer, title, -tw / 2, -textRenderer.fontHeight / 2, 0xFFEDEDED, true);
-        ctx.getMatrices().pop();
+        ctx.getMatrices().popMatrix();
 
         // buttons
         for (int i = 0; i < LABELS.length; i++) {
@@ -77,8 +79,10 @@ public class SulferTitleScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
-        if (button != 0) return super.mouseClicked(mx, my, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (click.button() != 0) return super.mouseClicked(click, doubled);
+        double mx = click.x();
+        double my = click.y();
         MinecraftClient mc = MinecraftClient.getInstance();
 
         for (int i = 0; i < THEMES.length; i++) {
@@ -98,7 +102,7 @@ public class SulferTitleScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(click, doubled);
     }
 
     // ---- drawing utilities ----
